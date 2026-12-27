@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Anna TX Dumpsters — roll-off dumpster rental in Anna, Texas">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14342b"/>
+      <stop offset="1" stop-color="#1d5c43"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.92">
+    <path d="M330 452 L372 336 L748 336 L782 452"/>
+    <path d="M398 336 L414 452 M486 336 L494 452 M574 336 L576 452 M662 336 L652 452"/>
+    <path d="M358 322 L760 322"/>
+    <path d="M120 452 L120 372 L176 330 L232 372 L232 452" opacity="0.6"/>
+    <path d="M880 452 L880 392 L928 358 L976 392 L976 452" opacity="0.45"/>
+    <path d="M48 486 L1152 486"/>
+    <circle cx="916" cy="140" r="40"/>
+  </g>
+  <g fill="#d97706">
+    <circle cx="404" cy="468" r="17"/>
+    <circle cx="714" cy="468" r="17"/>
+  </g>
+  <text x="80" y="150" font-family="Arial, Helvetica, sans-serif" font-size="84" font-weight="800" fill="#ffffff">Anna TX <tspan fill="#f5a83d">Dumpsters</tspan></text>
+  <text x="84" y="214" font-family="Arial, Helvetica, sans-serif" font-size="38" fill="#d3e4da">Roll-Off Rental — US-75 Corridor &amp; Northern Collin County</text>
+  <text x="84" y="566" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" fill="#ffffff">10–40 Yard Dumpsters · Flat Quotes $545–$895</text>
+</svg>

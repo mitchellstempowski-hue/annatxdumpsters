@@ -23,3 +23,7 @@ Anna TX Dumpsters coordinates delivery, pickup and disposal with independent loc
 - [Van Alstyne, TX](https://annatxdumpsters.com/service-areas/van-alstyne.html)
 - [Blue Ridge, TX](https://annatxdumpsters.com/service-areas/blue-ridge.html)
 - [Weston, TX](https://annatxdumpsters.com/service-areas/weston.html)
+
+## Full content
+
+- [Full site content (llms-full.txt)](https://annatxdumpsters.com/llms-full.txt): the complete text of every page on this site, for AI crawlers and search engines.

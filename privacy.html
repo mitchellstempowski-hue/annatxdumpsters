@@ -124,7 +124,7 @@
 <a href="faq.html">FAQ</a>
 <a href="contact.html">Contact</a>
 </nav>
-<a class="btn hd-call" href="tel:+19182689648">Call (918) 268-9648</a>
+<a class="hd-call" href="tel:+19182689648">Call or text (918) 268-9648</a>
 </div></header>
 <nav class="crumbs wrap" aria-label="Breadcrumb"><a href="index.html">Home</a> &rsaquo; Privacy Policy</nav>
 <section class="hero"><div class="wrap"><h1>Privacy Policy</h1>
@@ -173,6 +173,9 @@
 </div>
 <p class="disc">Anna TX Dumpsters is a coordination service operated by MS ECOM LLC. We are not a hauling company and do not own trucks: we match your job with an independent local provider, who confirms your quote, delivers and collects the container, and handles disposal. Prices shown are typical ranges for this corridor, checked December 2026 — your confirmed flat quote is set by the assigned provider before you book.</p>
 </div></footer>
-<div class="sticky-call"><a href="tel:+19182689648">Call (918) 268-9648</a><a class="alt" href="contact.html">Get a quote</a></div>
+<div class="sticky-quote" role="region" aria-label="Get a quote"><p class="sq-text">Get a free, exact quote — response within 24 hours</p><a class="btn sq-btn" href="contact.html">Get My Free Quote</a><span class="sq-call">Call or <a href="sms:+19182689648">text</a> <a href="tel:+19182689648">(918) 268-9648</a></span><button type="button" class="sq-x" aria-label="Dismiss">&times;</button></div>
+<script>
+(function(){var b=document.querySelector('.sticky-quote');if(!b)return;try{if(sessionStorage.getItem('sqDismissed')==='1'){b.style.display='none';document.body.classList.add('sq-off');}}catch(e){}var x=b.querySelector('.sq-x');if(x){x.addEventListener('click',function(){b.style.display='none';document.body.classList.add('sq-off');try{sessionStorage.setItem('sqDismissed','1');}catch(e){}});}})();
+</script>
 </body>
 </html>

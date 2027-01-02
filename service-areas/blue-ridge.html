@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://annatxdumpsters.com/service-areas/blue-ridge.html">
 <meta property="og:image" content="https://annatxdumpsters.com/og-cover.svg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M10 26 L54 26 L50 48 L14 48 Z' fill='%23d97706'/%3E%3Crect x='7' y='18' width='50' height='7' rx='2' fill='%231d5c43'/%3E%3Ccircle cx='20' cy='53' r='5' fill='%231c2430'/%3E%3Ccircle cx='44' cy='53' r='5' fill='%231c2430'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../styles.css?v=20261227a">
+<link rel="stylesheet" href="../styles.css?v=20270102b1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -238,7 +238,7 @@
 <label>Preferred delivery date<input name="date" type="date"></label>
 <label>Email (optional)<input name="email" type="email" autocomplete="email"></label>
 <label class="full">What is going in the dumpster?<textarea name="details" rows="3" placeholder="Roof tear-off, new-build offcuts, barn cleanout, furniture…"></textarea></label>
-<p class="full"><button type="submit" class="btn">Send my quote request</button></p>
+<p class="fp-free">Free · No obligation · Takes about 30 seconds</p><p class="full"><button type="submit" class="btn">Send my quote request</button></p>
 </fieldset>
 <input type="hidden" name="landing_page" value="">
 <input type="hidden" name="page_url" value="">
@@ -301,7 +301,7 @@ forms.forEach(function(f){
     var s=document.createElement('div');
     s.setAttribute('role','status');
     s.style.cssText='margin-top:16px;padding:16px 18px;border:2px solid #2e7d32;border-radius:10px;background:#eef7f2;color:#1c2430';
-    s.innerHTML='<strong>Thanks \u2014 your request is in.</strong><br>You\u2019ll hear back <strong>within 24 hours</strong> \u2014 that\u2019s the standard we hold every request to, weekends included.';
+    s.innerHTML='<strong>Thanks \u2014 your request is in.</strong><br>You\u2019ll hear back <strong>within 24 hours</strong> \u2014 that\u2019s the standard we hold every request to, weekends included.<br><br><strong>What happens next:</strong><ol class="next-steps"><li>We match your request with one local provider \u2014 the right one for your job and your area.</li><li>They call or text you with your exact price \u2014 within 24 hours, weekends included.</li><li>You decide. No obligation, no pressure \u2014 and your request is never sold to a list of companies.</li></ol>';
     f.style.display='none';
     f.parentNode.insertBefore(s,f.nextSibling);
     s.scrollIntoView({behavior:'smooth',block:'center'});
@@ -315,6 +315,79 @@ forms.forEach(function(f){
 </script>
 <script>
 (function(){var b=document.querySelector('.sticky-quote');if(!b)return;try{if(sessionStorage.getItem('sqDismissed')==='1'){b.style.display='none';document.body.classList.add('sq-off');}}catch(e){}var x=b.querySelector('.sq-x');if(x){x.addEventListener('click',function(){b.style.display='none';document.body.classList.add('sq-off');try{sessionStorage.setItem('sqDismissed','1');}catch(e){}});}})();
+</script>
+<script>
+/* Benchmark pass 2027-01-02 \u2014 progressive quote forms: a Step 1 of 2 / Step 2 of 2 progress cue on every two-step form. Where a site's own script already hides Step 2, this only adds the progress cue (plus a fallback reveal if a form's button turns out to be unwired). Where Step 2 is fully visible, this wires the step reveal itself, reusing the form's existing Continue button when it has one. With JavaScript off, every form simply shows in full. */
+(function(){
+ var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ document.querySelectorAll('form[action*="formspree.io"]').forEach(function(f){
+  var steps=[];
+  for(var i=0;i<f.children.length;i++){if(f.children[i].tagName==='FIELDSET')steps.push(f.children[i]);}
+  if(steps.length!==2)return;
+  var s1=steps[0],s2=steps[1];
+  var head=document.createElement('div');head.className='fp-head';
+  head.innerHTML='<span class="fp-label">Step 1 of 2</span><span class="fp-bar"><span class="fp-fill"></span></span>';
+  f.insertBefore(head,s1);
+  var label=head.querySelector('.fp-label'),fill=head.querySelector('.fp-fill');
+  function setStep(n){label.textContent='Step '+n+' of 2';fill.style.transform='scaleX('+(n/2)+')';}
+  setStep(1);
+  function s2Hidden(){return s2.hasAttribute('hidden')?s2.hidden:(window.getComputedStyle(s2).display==='none');}
+  function step1Valid(){var v=true;s1.querySelectorAll('[required]').forEach(function(el){if(!el.checkValidity())v=false;});return v;}
+  if(s2Hidden()){
+   f.querySelectorAll('button[type="button"],input[type="button"]').forEach(function(b){
+    b.addEventListener('click',function(){setTimeout(function(){
+     if(!s2Hidden()){setStep(2);}
+     else if(step1Valid()){
+      s2.removeAttribute('hidden');s2.hidden=false;s2.style.display='';
+      setStep(2);
+      var first=s2.querySelector('input,select,textarea');if(first)first.focus();
+     }
+    },250);});
+   });
+   s2.querySelectorAll('button[type="button"],input[type="button"]').forEach(function(b){
+    b.addEventListener('click',function(){setTimeout(function(){if(s2Hidden())setStep(1);},250);});
+   });
+   return;
+  }
+  var submitBlock=null;
+  var subs=f.querySelectorAll('[type="submit"]');
+  for(var j=0;j<subs.length;j++){
+   if(!s1.contains(subs[j])&&!s2.contains(subs[j])){
+    var p=subs[j];while(p.parentNode&&p.parentNode!==f)p=p.parentNode;
+    if(p.parentNode===f)submitBlock=p;
+   }
+  }
+  var ownBtn=s1.querySelector('button[type="button"],input[type="button"]');
+  var nextWrap=null,nextBtn=ownBtn;
+  if(!nextBtn){
+   nextWrap=document.createElement('div');nextWrap.className='fp-nextwrap';
+   nextWrap.innerHTML='<button type="button" class="btn alt fp-next">Continue to Step 2</button>';
+   s1.appendChild(nextWrap);
+   nextBtn=nextWrap.querySelector('.fp-next');
+  }
+  var back=document.createElement('button');back.type='button';back.className='fp-back';back.textContent='\u2190 Back to Step 1';
+  s2.insertBefore(back,s2.firstChild);
+  function show2(){
+   s2.style.display='';if(submitBlock)submitBlock.style.display='';
+   if(!reduce)s2.classList.add('fp-in');
+   setStep(2);
+   if(nextWrap)nextWrap.style.display='none';else if(nextBtn)nextBtn.style.display='none';
+   var first=s2.querySelector('input,select,textarea');if(first)first.focus();
+  }
+  function show1(){
+   s2.style.display='none';if(submitBlock)submitBlock.style.display='none';
+   setStep(1);
+   if(nextWrap)nextWrap.style.display='';else if(nextBtn)nextBtn.style.display='';
+  }
+  nextBtn.addEventListener('click',function(){
+   var fields=s1.querySelectorAll('[required]');
+   for(var k=0;k<fields.length;k++){if(!fields[k].checkValidity()){fields[k].reportValidity();return;}}
+   show2();
+  });
+  back.addEventListener('click',show1);
+  s2.style.display='none';if(submitBlock)submitBlock.style.display='none';
+ });
+})();
 </script>
 </body>
 </html>
